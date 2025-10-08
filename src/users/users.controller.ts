@@ -1,4 +1,5 @@
-import {Controller, Delete, Get, Param, Post, Put, Query} from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common';
+import { UserDto } from 'src/dto/users.dto';
 import { UsersService } from './users.service';
 
 @Controller('users')
@@ -6,8 +7,8 @@ export class UsersController {
   constructor(private readonly service: UsersService) {}
 
   @Post()
-  add() {
-    return this.service.Add();
+  add(@Body() body: UserDto) {
+    return this.service.Add(body);
   }
 
   @Get()
@@ -21,8 +22,8 @@ export class UsersController {
   }
 
   @Put('/:id')
-  update(@Param('id') id: string) {
-    return this.service.Update(id);
+  update(@Param('id') id: string, @Body() Body:UserDto) {
+    return this.service.Update(id, Body);
   }
 
   @Delete('/:id')
@@ -32,6 +33,6 @@ export class UsersController {
 
   @Post('/search')
   search(@Query('key') key) {
-    return this.service.Search();
+    return this.service.Search(key);
   }
 }
